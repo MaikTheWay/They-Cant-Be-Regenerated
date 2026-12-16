@@ -1,0 +1,10 @@
+{
+  "name": "they-cant-be-regenerated-m0-spikes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible technical validation scripts for They-Cant-Be-Regenerated Milestone 0",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}

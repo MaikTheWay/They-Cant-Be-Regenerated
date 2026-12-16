@@ -1,0 +1,29 @@
+{
+  "name": "they-cant-be-regenerated",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0 <23",
+    "pnpm": ">=11.25.0 <12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @they-cant-be-regenerated/web dev",
+    "build": "pnpm --filter @they-cant-be-regenerated/web build",
+    "preview": "pnpm --filter @they-cant-be-regenerated/web preview",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "pnpm --filter @they-cant-be-regenerated/web test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.19.15",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

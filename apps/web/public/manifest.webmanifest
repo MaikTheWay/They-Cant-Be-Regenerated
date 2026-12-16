@@ -1,0 +1,17 @@
+{
+  "name": "They-Cant-Be-Regenerated",
+  "short_name": "TCBR",
+  "description": "Ferramenta local-first para organizar cartas de playtest.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101311",
+  "theme_color": "#101311",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

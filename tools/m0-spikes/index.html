@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>They-Cant-Be-Regenerated M0 browser spikes</title><body><pre id="results">Running M0 browser checks…</pre><script type="module">
+const out = document.querySelector('#results');
+const results = {};
+const imageUrl = 'https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181';
+try {
+  const apiResponse = await fetch('https://api.scryfall.com/cards/named?exact=sol+ring', {
+    mode: 'cors', cache: 'no-store', headers: { Accept: 'application/json' },
+  });
+  const apiCard = await apiResponse.json();
+  results.apiFetch = { ok: apiResponse.ok, status: apiResponse.status, cardName: apiCard.name, userAgent: 'kept browser-controlled per Scryfall guidance' };
+  const response = await fetch(imageUrl, { mode: 'cors', cache: 'no-store' });
+  results.imageFetch = { ok: response.ok, status: response.status, contentType: response.headers.get('content-type'), contentLength: response.headers.get('content-length'), allowOrigin: response.headers.get('access-control-allow-origin') };
+  const blob = await response.blob();
+  const bitmap = await createImageBitmap(blob);
+  results.imageDimensions = { width: bitmap.width, height: bitmap.height, bytes: blob.size };
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+  const context = canvas.getContext('2d');
+  context.drawImage(bitmap, 0, 0);
+  context.getImageData(0, 0, 1, 1);
+  const jpeg = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.92 });
+  results.canvasReadAndExport = { passed: true, outputType: jpeg.type, outputBytes: jpeg.size };
+  bitmap.close();
+  const jpegBytes = await jpeg.arrayBuffer();
+  const worker = new Worker('/pdf-worker.js');
+  for (const count of [9, 100]) {
+    const started = performance.now();
+    const data = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('worker timeout')), 60000);
+      const onMessage = (event) => {
+        if (event.data.count !== count) return;
+        clearTimeout(timer); worker.removeEventListener('message', onMessage);
+        event.data.error ? reject(new Error(event.data.error)) : resolve(event.data);
+      };
+      worker.addEventListener('message', onMessage);
+      worker.postMessage({ count, imageBytes: jpegBytes.slice(0) });
+    });
+    results[`pdf_${count}_cards`] = { ...data, roundTripMs: Math.round(performance.now() - started) };
+  }
+  worker.terminate();
+} catch (error) {
+  results.error = { name: error.name, message: error.message, stack: error.stack };
+}
+out.textContent = JSON.stringify(results, null, 2);
+</script></body></html>

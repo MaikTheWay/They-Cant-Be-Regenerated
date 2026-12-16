@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "path": "/", "title": "They-Cant-Be-Regenerated" },
+    { "path": "/import", "title": "Importar decklist" },
+    { "path": "/art", "title": "Escolher artes" },
+    { "path": "/export", "title": "Exportar PDF" }
+  ]
+}
