@@ -2,7 +2,6 @@ packages:
   - apps/*
   - packages/*
   - tools/*
-  
 minimumReleaseAgeExclude:
   - i18next@27.2.13
   - lucide-react@1.92.0

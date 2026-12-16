@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { legalNotice } from "../config/legal";
+import ImportScreen from "../features/import/ImportScreen";
 import { type StudioRoute, useStudioStore } from "./store";
 
 const steps: { id: StudioRoute; path: string; icon: typeof FilePlus2; number: string }[] = [
@@ -209,7 +210,7 @@ export default function App() {
       </header>
       <Routes>
         <Route path="/" element={<Navigate to="/import" replace />} />
-        <Route path="/import" element={<Workspace route="import" />} />
+        <Route path="/import" element={<ImportScreen />} />
         <Route path="/art" element={<Workspace route="art" />} />
         <Route path="/export" element={<Workspace route="export" />} />
         <Route path="*" element={<Navigate to="/import" replace />} />

@@ -6,5 +6,9 @@
   "exports": "./src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@they-cant-be-regenerated/domain": "workspace:*",
+    "zod": "4.6.7"
   }
 }

@@ -1,5 +1,9 @@
-export type Board = "commander" | "main" | "sideboard" | "tokens";
+import { z } from "zod";
+
+export const BoardSchema = z.enum(["commander", "main", "sideboard", "tokens", "companion"]);
+export type Board = z.infer<typeof BoardSchema>;
 export type PaperSize = "A4" | "Letter";
+
 export interface DeckEntry {
   id: string;
   oracleId: string;
@@ -9,26 +13,63 @@ export interface DeckEntry {
   customImageId?: string;
   notes?: string;
 }
-export interface CatalogPrinting {
-  id: string;
-  oracleId: string;
-  name: string;
-  set: string;
-  setName: string;
-  collectorNumber: string;
-  lang: string;
-  layout: string;
-  frame: string;
-  borderColor: string;
-  fullArt: boolean;
-  promo: boolean;
-  digital: boolean;
-  finishes: string[];
-  releasedAt: string;
-  colorIdentity: string[];
-  typeLine: string;
-  oracleText: string;
-  legalCommander: "legal" | "not_legal" | "banned" | "restricted";
-  faces: Array<{ name: string; images: Record<string, string> }>;
-  relatedTokens: Array<{ id: string; name: string }>;
+
+export const CardFaceSchema = z.object({
+  name: z.string(),
+  images: z.record(z.string(), z.string()),
+});
+
+export const RelatedTokenSchema = z.object({ id: z.string(), name: z.string() });
+
+export const CatalogPrintingSchema = z.object({
+  id: z.string().min(1),
+  oracleId: z.string(),
+  name: z.string().min(1),
+  set: z.string(),
+  setName: z.string(),
+  collectorNumber: z.string(),
+  lang: z.string(),
+  layout: z.string(),
+  frame: z.string(),
+  borderColor: z.string(),
+  fullArt: z.boolean(),
+  promo: z.boolean(),
+  digital: z.boolean(),
+  finishes: z.array(z.string()),
+  releasedAt: z.string().nullable(),
+  colorIdentity: z.array(z.string()),
+  typeLine: z.string(),
+  oracleText: z.string(),
+  legalCommander: z.enum(["legal", "not_legal", "banned", "restricted"]),
+  faces: z.array(CardFaceSchema),
+  relatedTokens: z.array(RelatedTokenSchema),
+});
+export type CatalogPrinting = z.infer<typeof CatalogPrintingSchema>;
+
+export const ParsedDeckLineSchema = z.object({
+  id: z.string().min(1),
+  qty: z.number().int().min(1).max(999),
+  name: z.string().min(1),
+  normalizedName: z.string().min(1),
+  setCode: z.string().optional(),
+  collectorNumber: z.string().optional(),
+  foil: z.boolean(),
+  board: BoardSchema,
+  lineNumbers: z.array(z.number().int().positive()).min(1),
+  rawLines: z.array(z.string()).min(1),
+});
+export type ParsedDeckLine = z.infer<typeof ParsedDeckLineSchema>;
+
+export function normalizeCardName(value: string): string {
+  return value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[æÆ]/g, "ae")
+    .replace(/[œŒ]/g, "oe")
+    .replace(/[’‘`]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\s*\/\/\s*/g, " // ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase("en-US");
 }
