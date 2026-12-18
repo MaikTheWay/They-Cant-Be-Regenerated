@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { legalNotice } from "../config/legal";
+import ArtScreen from "../features/art/ArtScreen";
 import ImportScreen from "../features/import/ImportScreen";
 import { type StudioRoute, useStudioStore } from "./store";
 
@@ -211,7 +212,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/import" replace />} />
         <Route path="/import" element={<ImportScreen />} />
-        <Route path="/art" element={<Workspace route="art" />} />
+        <Route path="/art" element={<ArtScreen />} />
         <Route path="/export" element={<Workspace route="export" />} />
         <Route path="*" element={<Navigate to="/import" replace />} />
       </Routes>

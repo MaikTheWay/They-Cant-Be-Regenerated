@@ -155,7 +155,7 @@ def main() -> None:
         raise RuntimeError(f"Incomplete or changed bulk file: expected {source_size}, got {raw_path.stat().st_size}")
     raw_hash = hash_file(raw_path)
 
-    out_path = OUT / "catalog-slim.jsonl.gz"
+    out_path = OUT / "catalog-slim.jsonl.gz.bin"
     brotli_path = OUT / "catalog-slim.jsonl.br"
     brotli_context = brotli_path.open("wb") if brotli else nullcontext(None)
     brotli_quality = 6

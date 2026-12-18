@@ -14,7 +14,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "test": "pnpm --filter @they-cant-be-regenerated/web test"
+    "test": "pnpm -r --if-present test && python3 -m unittest discover -s tools/m3 -p 'test_*.py'"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

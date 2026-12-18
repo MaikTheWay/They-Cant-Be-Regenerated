@@ -68,10 +68,10 @@ describe("catalog index", () => {
     ).toBe("preferred");
   });
   it("benchmarks 100 real resolutions when the slim catalog is available", async () => {
-    const direct = `${process.cwd()}/.m0-data/catalog-slim.jsonl.gz`;
+    const direct = `${process.cwd()}/.m0-data/catalog-slim.jsonl.gz.bin`;
     const path = await access(direct)
       .then(() => direct)
-      .catch(() => `${process.cwd()}/../../.m0-data/catalog-slim.jsonl.gz`);
+      .catch(() => `${process.cwd()}/../../.m0-data/catalog-slim.jsonl.gz.bin`);
     try {
       await access(path);
     } catch {

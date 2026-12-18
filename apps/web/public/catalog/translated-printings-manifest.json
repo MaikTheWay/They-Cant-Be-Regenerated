@@ -1,0 +1,14 @@
+{
+  "source": "Scryfall all_cards",
+  "source_updated_at": "2026-12-15T22:19:47.843+00:00",
+  "source_jsonl_download_uri": "https://data.scryfall.io/all-cards/all-cards-20261215221947.jsonl.gz",
+  "source_compressed_bytes": 216819961,
+  "source_sha256": "83afc757acdaa5f93a6cfeb592aea236e19b9db83d0e71c430eb4142527ad8c9",
+  "updated_at": "2026-12-16T06:13:03.625379Z",
+  "count": 434578,
+  "bytes": 36618247,
+  "sha256": "01fcfd32f6f856f66e5e694bbaed2301f1873dd25bb6c846d51f79c9a9e06671",
+  "jsonl_uncompressed_bytes": 568357142,
+  "jsonl_sha256": "daf1ff55085d4dce6976560fcaa7737b8a599c436fd32b45883185ae9af7100b",
+  "compression": "gzip (mtime=0, level=9)"
+}

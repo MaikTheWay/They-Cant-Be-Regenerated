@@ -14,7 +14,7 @@ function normalize(value: string): string {
 }
 async function loadCatalog() {
   try {
-    const response = await fetch("/catalog/catalog-slim.jsonl.gz", { cache: "force-cache" });
+    const response = await fetch("/catalog/catalog-slim.jsonl.gz.bin", { cache: "force-cache" });
     if (!response.ok) throw new Error(`Catálogo indisponível (${response.status}).`);
     if (!("DecompressionStream" in self))
       throw new Error("Este navegador não oferece descompressão gzip local.");
